@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="surfiris9 — full-stack developer. Online IDE profile page." />
+    <meta name="theme-color" content="#1e1e1e" />
+    <title>surfiris9 — Online IDE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- ── top navigation bar ── -->
+    <nav class="menubar">
+      <div class="menubar__left">
+        <a class="menubar__logo" href="#" aria-label="Home">
+          <span class="menubar__logo-icon">&lt;/&gt;</span>
+          <span class="menubar__logo-text">OnlineGDB</span>
+        </a>
+        <span class="menubar__divider"></span>
+        <span class="menubar__subtitle">online compiler &amp; debugger for surfiris9</span>
+      </div>
+      <div class="menubar__right">
+        <a class="menubar__link" href="https://github.com/surfiris9" target="_blank" rel="noopener">GitHub</a>
+        <a class="menubar__link" href="#terminal-panel">Output</a>
+      </div>
+    </nav>
+
+    <!-- ── toolbar (run / debug / share) ── -->
+    <div class="toolbar">
+      <div class="toolbar__group">
+        <button class="toolbar__btn toolbar__btn--run" data-action="run" title="Run (F9)">
+          <span class="toolbar__btn-icon">&#9654;</span> Run
+        </button>
+        <button class="toolbar__btn toolbar__btn--debug" data-action="debug" title="Debug (F8)">
+          <span class="toolbar__btn-icon">&#128027;</span> Debug
+        </button>
+        <button class="toolbar__btn" data-action="stop" title="Stop">
+          <span class="toolbar__btn-icon">&#9632;</span> Stop
+        </button>
+      </div>
+      <div class="toolbar__group">
+        <button class="toolbar__btn" data-action="share" title="Copy profile link">
+          <span class="toolbar__btn-icon">&#8599;</span> Share
+        </button>
+        <button class="toolbar__btn" data-action="beautify" title="Beautify">
+          <span class="toolbar__btn-icon">&#123;&#125;</span> Beautify
+        </button>
+      </div>
+      <div class="toolbar__group toolbar__group--right">
+        <div class="toolbar__select-wrap">
+          <label class="toolbar__select-label" for="lang-picker">Language:</label>
+          <select class="toolbar__select" id="lang-picker">
+            <option value="js" selected>JavaScript (Node)</option>
+            <option value="ts">TypeScript</option>
+            <option value="py">Python 3</option>
+            <option value="cpp">C++ 17</option>
+            <option value="go">Go</option>
+            <option value="rs">Rust</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── main IDE area ── -->
+    <div class="ide">
+      <!-- file tabs -->
+      <div class="file-tabs">
+        <button class="file-tabs__item file-tabs__item--active" data-tab="profile">profile.js</button>
+        <button class="file-tabs__item" data-tab="stack">stack.yaml</button>
+        <button class="file-tabs__item" data-tab="readme">README.md</button>
+      </div>
+
+      <!-- editor + debug sidebar -->
+      <div class="ide__body">
+        <!-- code editor -->
+        <div class="editor" id="editor-panel">
+          <!-- tab: profile.js -->
+          <div class="editor__page editor__page--visible" data-editor="profile">
+            <div class="gutter" aria-hidden="true">
+              <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+              <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+              <span>11</span><span>12</span><span>13</span><span>14</span><span>15</span>
+              <span>16</span><span>17</span><span>18</span><span>19</span><span>20</span>
+              <span>21</span><span>22</span><span>23</span><span>24</span><span>25</span>
+              <span>26</span><span>27</span><span>28</span><span>29</span><span>30</span>
+              <span>31</span><span>32</span><span>33</span><span>34</span><span>35</span>
+              <span>36</span><span>37</span><span>38</span><span>39</span><span>40</span>
+              <span>41</span><span>42</span><span>43</span><span>44</span><span>45</span>
+            </div>
+            <pre class="code"><code><span class="kw">const</span> <span class="var">developer</span> = {
+  <span class="prop">name</span>:    <span class="str">"surfiris9"</span>,
+  <span class="prop">role</span>:    <span class="str">"Full-Stack Developer"</span>,
+  <span class="prop">focus</span>:   <span class="str">"Web applications end-to-end"</span>,
+  <span class="prop">stack</span>:   {
+    <span class="prop">frontend</span>: [<span class="str">"React"</span>, <span class="str">"Next.js"</span>, <span class="str">"TypeScript"</span>, <span class="str">"Tailwind"</span>],
+    <span class="prop">backend</span>:  [<span class="str">"Node.js"</span>, <span class="str">"Express"</span>, <span class="str">"tRPC"</span>, <span class="str">"REST"</span>],
+    <span class="prop">data</span>:     [<span class="str">"PostgreSQL"</span>, <span class="str">"Prisma"</span>, <span class="str">"Redis"</span>],
+    <span class="prop">infra</span>:    [<span class="str">"Docker"</span>, <span class="str">"Vercel"</span>, <span class="str">"GitHub Actions"</span>],
+  },
+  <span class="prop">philosophy</span>: <span class="str">"Ship early, iterate often, keep it simple."</span>,
+  <span class="prop">workflow</span>: [
+    <span class="str">"Map the problem &amp; sketch data model"</span>,
+    <span class="str">"Spike the API, then wire the UI"</span>,
+    <span class="str">"Test critical paths — auth, writes, errors"</span>,
+    <span class="str">"Deploy, listen, adjust, repeat"</span>,
+  ],
+  <span class="prop">links</span>: {
+    <span class="prop">github</span>:  <span class="str">"https://github.com/surfiris9"</span>,
+  },
+};
+
+<span class="kw">export default</span> <span class="var">developer</span>;
+
+<span class="cmt">// ── Run this file to see the profile output below ──</span>
+<span class="cmt">// ── Press F9 or click Run ──</span></code></pre>
+          </div>
+
+          <!-- tab: stack.yaml -->
+          <div class="editor__page" data-editor="stack">
+            <div class="gutter" aria-hidden="true">
+              <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+              <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+              <span>11</span><span>12</span><span>13</span><span>14</span>
+            </div>
+            <pre class="code"><code><span class="key">who</span>: surfiris9
+<span class="key">role</span>: full-stack-developer
+
+<span class="key">runs</span>:
+  <span class="key">ui</span>:
+    - react + next.js
+    - typescript + tailwind
+  <span class="key">api</span>:
+    - node.js + express
+    - postgresql + prisma
+  <span class="key">ops</span>:
+    - docker + ci/cd
+    - vercel deploys
+
+<span class="key">mission</span>: ship web apps that hold up</code></pre>
+          </div>
+
+          <!-- tab: README.md -->
+          <div class="editor__page" data-editor="readme">
+            <div class="gutter" aria-hidden="true">
+              <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+              <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+              <span>11</span><span>12</span><span>13</span>
+            </div>
+            <pre class="code"><code><span class="md-h"># surfiris9</span>
+
+<span class="md-h2">## Full-Stack Developer</span>
+
+I build web apps from database to pixel.
+Node on the server, React in the browser,
+Postgres for truth.
+
+<span class="md-h2">## Philosophy</span>
+
+Practical beats perfect.
+Ship early, iterate often, keep it simple.
+
+<span class="md-h2">## Find me</span>
+
+<span class="md-link">[GitHub](https://github.com/surfiris9)</span></code></pre>
+          </div>
+        </div>
+
+        <!-- debug sidebar -->
+        <aside class="debug-panel" aria-label="Debug panels">
+          <details class="debug-section" open>
+            <summary class="debug-section__header">Local Variables</summary>
+            <table class="debug-table">
+              <thead><tr><th>Variable</th><th>Value</th></tr></thead>
+              <tbody>
+                <tr><td class="debug-table__var">name</td><td>"surfiris9"</td></tr>
+                <tr><td class="debug-table__var">role</td><td>"Full-Stack Developer"</td></tr>
+                <tr><td class="debug-table__var">focus</td><td>"Web applications"</td></tr>
+                <tr><td class="debug-table__var">philosophy</td><td>"Ship early..."</td></tr>
+              </tbody>
+            </table>
+          </details>
+          <details class="debug-section" open>
+            <summary class="debug-section__header">Call Stack</summary>
+            <table class="debug-table">
+              <thead><tr><th>#</th><th>Function</th></tr></thead>
+              <tbody>
+                <tr><td>0</td><td>main()</td></tr>
+                <tr><td>1</td><td>buildAPI()</td></tr>
+                <tr><td>2</td><td>renderUI()</td></tr>
+                <tr><td>3</td><td>deploy()</td></tr>
+              </tbody>
+            </table>
+          </details>
+          <details class="debug-section">
+            <summary class="debug-section__header">Breakpoints</summary>
+            <table class="debug-table">
+              <thead><tr><th>#</th><th>Description</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>profile.js:8 — stack defined</td></tr>
+                <tr><td>2</td><td>profile.js:15 — workflow start</td></tr>
+              </tbody>
+            </table>
+          </details>
+        </aside>
+      </div>
+
+      <!-- terminal / output panel -->
+      <div class="terminal-panel" id="terminal-panel">
+        <div class="terminal-tabs">
+          <button class="terminal-tabs__item terminal-tabs__item--active" data-term="stdout">stdout</button>
+          <button class="terminal-tabs__item" data-term="stderr">stderr</button>
+          <button class="terminal-tabs__item" data-term="debug-console">Debug Console</button>
+        </div>
+        <div class="terminal-body">
+          <div class="terminal-body__page terminal-body__page--visible" data-term-content="stdout">
+            <div class="term-line term-line--info">Compiling program...</div>
+            <div class="term-line term-line--success">Build succeeded.</div>
+            <div class="term-line term-line--output">surfiris9 — Full-Stack Developer</div>
+            <div class="term-line term-line--output">Stack: React, Next.js, TypeScript, Node.js, Express, PostgreSQL</div>
+            <div class="term-line term-line--output">Philosophy: Ship early, iterate often, keep it simple.</div>
+            <div class="term-line term-line--output">GitHub: https://github.com/surfiris9</div>
+            <div class="term-line term-line--info">Process exited with code 0</div>
+            <div class="term-line term-line--prompt">
+              <span class="term-prompt">$</span> <span class="term-cursor" data-cursor>_</span>
+            </div>
+          </div>
+          <div class="terminal-body__page" data-term-content="stderr">
+            <div class="term-line term-line--warn">No errors. No warnings. Clean build.</div>
+            <div class="term-line term-line--prompt">
+              <span class="term-prompt">$</span> <span class="term-cursor" data-cursor>_</span>
+            </div>
+          </div>
+          <div class="terminal-body__page" data-term-content="debug-console">
+            <div class="term-line term-line--info">Debug session ready.</div>
+            <div class="term-line term-line--output">Breakpoint hit at profile.js:8</div>
+            <div class="term-line term-line--output">developer.stack = { frontend: [...], backend: [...], data: [...], infra: [...] }</div>
+            <div class="term-line term-line--output">developer.links.github = "https://github.com/surfiris9"</div>
+            <div class="term-line term-line--prompt">
+              <span class="term-prompt">(gdb)</span> <span class="term-cursor" data-cursor>_</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── status bar ── -->
+    <footer class="statusbar">
+      <div class="statusbar__left">
+        <span class="statusbar__item statusbar__item--green">&#9679; Ready</span>
+        <span class="statusbar__item">Ln 1, Col 1</span>
+        <span class="statusbar__item">UTF-8</span>
+      </div>
+      <div class="statusbar__right">
+        <span class="statusbar__item">JavaScript</span>
+        <span class="statusbar__item">surfiris9/online-ide</span>
+        <span class="statusbar__item">&#169; 2026</span>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
